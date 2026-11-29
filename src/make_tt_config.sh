@@ -22,8 +22,10 @@ configfile="${configbase}.json"
 echo "Regenerating user config..."
 ./tt/tt_tool.py --pdk $PDK --create-user-config
 # sed -i -re 's/^[{]/{"ROUTING_CORES":20,/' src/user_config.json
-mv src/user_config.json "$configfile"
+mv src/config_merged.json "$configfile"
 ls -al "$configfile"
 echo "Top 5 lines of '$configfile':"
 head -5 "$configfile"
-echo "Now you can try running: $(dirname "$0")/harden-wrapper.sh \"$configbase\""
+echo "Optionally edit this file, make varied copies of it..."
+echo "...then you can try running: $(dirname "$0")/harden-wrapper.sh \"$configbase\""
+echo "(with harden-wrapper.sh, each will get its own respective runs/xxx tag directory)"
