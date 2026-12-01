@@ -73,10 +73,20 @@ if egrep 'design__instance__utilization|design__instance__count__stdcell' "$rund
     cp "$rundir/final/pnl/tt_um_algofoogle_raybox_zero.pnl.v" test/gate_level_netlist.v
     date
     ls -al test/gate_level_netlist.v "$rundir/final/gds/"*.gds
-    ./tt/tt_tool.py --pdk $PDK --print-stats
-    ./tt/tt_tool.py --pdk $PDK --print-cell-category | egrep 'Flip flops| total cells '
-    ./tt/tt_tool.py --pdk $PDK --create-png
-    xdg-open gds_render.png
+    if [ -L runs/wokwi ]; then
+        rm runs/wokwi
+    fi
+    if [ -e runs/wokwi ]; then
+        echo "runs/wokwi is not a symlink! Skipping summaries"
+    else
+        ln -s "$rundir" runs/wokwi        
+        ./tt/tt_tool.py --pdk $PDK --print-stats
+        ./tt/tt_tool.py --pdk $PDK --print-cell-category | egrep 'Flip flops| total cells '
+        ./tt/tt_tool.py --pdk $PDK --create-png
+        mv gds_render.png "gds_render-${tagname}.png"
+        ls -alh "gds_render-${tagname}.png"
+    fi
+    # xdg-open gds_render.png
 else
     echo "FAILED?"
 fi
